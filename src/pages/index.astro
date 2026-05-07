@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="9mak" page="home">
+  <!-- Hero -->
+  <section class="page hero">
+    <div class="container">
+      <div class="hero__content">
+        <p class="hero__eyebrow tag">Cloud Engineer / Tokyo</p>
+        <h1 class="text-display hero__title">
+          Building systems.<br />
+          <em>Living fully.</em>
+        </h1>
+        <p class="hero__bio">
+          クラウドインフラ・自動化・AIを仕事にしながら、週末は雪山かキャンプ場にいる。
+          元獣医看護師。本と音楽と香水も好き。
+        </p>
+        <div class="hero__actions">
+          <a href="/work" class="btn-primary" id="hero-work-link">仕事を見る</a>
+          <a href="/now" class="btn-ghost" id="hero-now-link">今なにしてる?</a>
+        </div>
+      </div>
+      <div class="hero__index" aria-hidden="true">
+        <div class="hero__index-item">
+          <span class="hero__index-label">01</span>
+          <a href="/work" class="hero__index-link">Work</a>
+        </div>
+        <div class="hero__index-item">
+          <span class="hero__index-label">02</span>
+          <a href="/log" class="hero__index-link">Log</a>
+        </div>
+        <div class="hero__index-item">
+          <span class="hero__index-label">03</span>
+          <a href="/play" class="hero__index-link">Play</a>
+        </div>
+        <div class="hero__index-item">
+          <span class="hero__index-label">04</span>
+          <a href="/now" class="hero__index-link">Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About strip -->
+  <section class="about-strip" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-rule"></div>
+      <h2 id="about-heading" class="visually-hidden">About</h2>
+      <div class="about-strip__grid">
+        <div class="about-strip__block">
+          <h3>Day job</h3>
+          <p>AWS × ServiceNow × 自動化。クラウドインフラとシステム改善を軸に動いてる。</p>
+        </div>
+        <div class="about-strip__block">
+          <h3>Outside work</h3>
+          <p>スノーボード、キャンプ、ギター、写真、読書。どれも本気でやってる。</p>
+        </div>
+        <div class="about-strip__block">
+          <h3>This site</h3>
+          <p>
+            仕事の実績だけじゃなく、自分という人間をまるごと記録する場所。
+            <a href="/colophon">どうやって作ったか →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent log -->
+  <section class="recent-log" aria-labelledby="log-heading">
+    <div class="container">
+      <div class="recent-log__header">
+        <div>
+          <div class="section-rule"></div>
+          <h2 id="log-heading">Recent Log</h2>
+        </div>
+        <a href="/log" class="recent-log__all">すべて見る →</a>
+      </div>
+      <div class="recent-log__items">
+        <!-- Placeholder entries — replace with Astro content collections later -->
+        <article class="card card--link recent-log__item" id="log-placeholder-1">
+          <p class="tag">Note</p>
+          <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; margin: 8px 0 4px;">
+            近日公開予定
+          </h3>
+          <p class="text-muted" style="font-size: 0.875rem;">記事を書いたらここに表示されます</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+/* Hero */
+.hero { padding-top: var(--space-2xl); }
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.hero__eyebrow { margin-bottom: var(--space-lg); }
+
+.hero__title {
+  margin-bottom: var(--space-lg);
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero__bio {
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: var(--space-xl);
+  max-width: 44ch;
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 2px;
+  transition: opacity var(--duration) var(--ease);
+}
+.btn-primary:hover { opacity: 0.8; }
+
+.btn-ghost {
+  display: inline-block;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 2px;
+  transition: border-color var(--duration) var(--ease);
+}
+.btn-ghost:hover { border-color: var(--accent); }
+
+/* Side index */
+.hero__index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-top: calc(var(--space-2xl) * 0.5);
+  border-left: 1px solid var(--color-border);
+  padding-left: var(--space-xl);
+}
+
+.hero__index-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero__index-label {
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+}
+
+.hero__index-link {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  transition: color var(--duration) var(--ease);
+}
+.hero__index-link:hover { color: var(--accent); }
+
+/* About strip */
+.about-strip {
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.about-strip__block h3 {
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+}
+
+.about-strip__block p {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.about-strip__block a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Recent log */
+.recent-log {
+  padding: var(--space-2xl) 0;
+}
+
+.recent-log__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+}
+
+.recent-log__header h2 { margin-top: var(--space-md); }
+
+.recent-log__all {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  transition: color var(--duration) var(--ease);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-border);
+}
+.recent-log__all:hover { color: var(--color-primary); border-color: var(--accent); }
+
+.recent-log__items {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+  }
+  .hero__index {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-xl);
+  }
+  .about-strip__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+</style>

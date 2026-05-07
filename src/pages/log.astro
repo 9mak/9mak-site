@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Log — 9mak"
+  description="日常・技術・考えていること。9makの記録帳。"
+  page="log"
+>
+  <div class="page">
+    <div class="container">
+      <header class="page-header">
+        <div class="section-rule"></div>
+        <h1>Log</h1>
+        <p class="page-header__sub">
+          技術の話、日常の断片、考えていること。<br />
+          Zennに書いた記事もここから。
+        </p>
+      </header>
+
+      <!-- Filter tabs -->
+      <nav class="log-filter" aria-label="ログのフィルター">
+        <button class="log-filter__btn log-filter__btn--active" id="filter-all">All</button>
+        <button class="log-filter__btn" id="filter-tech">Tech</button>
+        <button class="log-filter__btn" id="filter-life">Life</button>
+        <button class="log-filter__btn" id="filter-note">Note</button>
+      </nav>
+
+      <!-- Entries -->
+      <div class="log-entries">
+        <article class="log-entry" id="log-entry-placeholder">
+          <time class="log-entry__date text-muted">2025 —</time>
+          <div class="log-entry__body">
+            <p class="tag">Note</p>
+            <h2 class="log-entry__title">
+              <a href="#">近日公開予定</a>
+            </h2>
+            <p class="log-entry__excerpt text-muted">
+              記事を書いたらここに表示されます。Zennの記事もシンクさせる予定。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.page-header { margin-bottom: var(--space-xl); }
+.page-header h1 { margin: var(--space-md) 0 var(--space-lg); }
+.page-header__sub { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.75; }
+
+/* Filter */
+.log-filter {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-md);
+}
+
+.log-filter__btn {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 2px;
+  transition: all var(--duration) var(--ease);
+}
+
+.log-filter__btn:hover {
+  color: var(--color-primary);
+}
+
+.log-filter__btn--active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Entries */
+.log-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.log-entry__date {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding-top: 4px;
+}
+
+.log-entry__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  margin: var(--space-sm) 0;
+}
+
+.log-entry__title a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+.log-entry__title a:hover { color: var(--accent); }
+
+.log-entry__excerpt {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  max-width: 55ch;
+}
+
+@media (max-width: 640px) {
+  .log-entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+}
+</style>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Play — 9mak"
+  description="実験、遊び、プロトタイプ。9makのラボ。"
+  page="play"
+>
+  <div class="page">
+    <div class="container">
+      <header class="page-header">
+        <div class="section-rule"></div>
+        <h1>Play</h1>
+        <p class="page-header__sub">
+          仕事じゃない実験場。壊してもいい場所。<br />
+          ツール、コード、インタラクション。
+        </p>
+      </header>
+
+      <div class="play-grid">
+        <article class="play-card" id="play-placeholder">
+          <div class="play-card__meta">
+            <p class="tag">experiment</p>
+            <span class="play-card__status play-card__status--wip">WIP</span>
+          </div>
+          <h2 class="play-card__title">近日公開</h2>
+          <p class="play-card__desc text-muted">
+            作ったものを順次追加していきます。
+          </p>
+          <div class="play-card__tech">
+            <span class="tag">TBD</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.page-header { margin-bottom: var(--space-2xl); }
+.page-header h1 { margin: var(--space-md) 0 var(--space-lg); }
+.page-header__sub { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.75; }
+
+.play-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+.play-card {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: var(--space-lg);
+  transition: border-color var(--duration) var(--ease),
+              transform var(--duration) var(--ease);
+}
+.play-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.play-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.play-card__status {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.play-card__status--wip {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.play-card__status--done {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+}
+
+.play-card__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.play-card__desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  margin-bottom: var(--space-lg);
+}
+
+.play-card__tech {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+</style>

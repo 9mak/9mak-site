@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Colophon — 9mak"
+  description="このサイトの作り方、使っている技術、設計の意図について。"
+  page="colophon"
+>
+  <div class="page">
+    <div class="container container--narrow">
+      <header class="page-header">
+        <div class="section-rule"></div>
+        <h1>Colophon</h1>
+        <p class="page-header__sub">このサイトについて。</p>
+      </header>
+
+      <div class="prose">
+        <h2>設計思想</h2>
+        <p>
+          仕事のポートフォリオだけでなく、自分という人間をまるごと記録する場所として作った。
+          「落ち着ける場所」をコンセプトに、<em>The Field Notes</em> というデザインシステムを設計している。
+        </p>
+
+        <h2>技術スタック</h2>
+        <ul>
+          <li><strong>Framework:</strong> Astro</li>
+          <li><strong>Hosting:</strong> Cloudflare Pages</li>
+          <li><strong>Router:</strong> Cloudflare Workers</li>
+          <li><strong>Domain:</strong> 9mak.org</li>
+          <li><strong>Design system:</strong> DESIGN.md (Google Labs format)</li>
+        </ul>
+
+        <h2>フォント</h2>
+        <ul>
+          <li><strong>Cormorant Garamond</strong> — 見出し・タイトル</li>
+          <li><strong>Inter</strong> — 本文・UI</li>
+          <li><strong>JetBrains Mono</strong> — コード</li>
+        </ul>
+
+        <h2>カラーパレット</h2>
+        <div class="color-grid">
+          <div class="color-swatch" style="background: #1E2420; color: #F5F0E8;">
+            <span>#1E2420</span><span>Primary</span>
+          </div>
+          <div class="color-swatch" style="background: #F5F0E8; color: #1E2420; border: 1px solid #DDD8CF;">
+            <span>#F5F0E8</span><span>Surface</span>
+          </div>
+          <div class="color-swatch" style="background: #C4884F; color: #fff;">
+            <span>#C4884F</span><span>Home</span>
+          </div>
+          <div class="color-swatch" style="background: #4A6B5A; color: #fff;">
+            <span>#4A6B5A</span><span>Log</span>
+          </div>
+          <div class="color-swatch" style="background: #3D5A73; color: #fff;">
+            <span>#3D5A73</span><span>Work</span>
+          </div>
+          <div class="color-swatch" style="background: #8B4040; color: #fff;">
+            <span>#8B4040</span><span>Play</span>
+          </div>
+        </div>
+
+        <h2>更新について</h2>
+        <p>
+          このサイトは常に工事中。完成を目指すより、育てていくつもりで作っている。
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.container--narrow { max-width: 600px; }
+
+.page-header { margin-bottom: var(--space-2xl); }
+.page-header h1 { margin: var(--space-md) 0 var(--space-sm); }
+.page-header__sub { color: var(--color-muted); }
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.color-swatch {
+  padding: var(--space-md);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-family: var(--font-code);
+}
+
+@media (max-width: 480px) {
+  .color-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>

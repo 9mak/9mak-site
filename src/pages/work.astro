@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Work — 9mak"
+  description="クラウドインフラ・自動化・Web制作の実績一覧"
+  page="work"
+>
+  <div class="page">
+    <div class="container">
+      <header class="page-header">
+        <div class="section-rule"></div>
+        <h1>Work</h1>
+        <p class="page-header__sub">
+          AWS / ServiceNow / 自動化 / Web制作。<br />
+          仕事として関わったプロジェクトの記録。
+        </p>
+      </header>
+
+      <section aria-labelledby="work-infra">
+        <h2 id="work-infra" class="work-category">Cloud & Automation</h2>
+        <div class="work-grid">
+          <article class="card" id="work-placeholder-infra">
+            <p class="tag">AWS / ServiceNow</p>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight:500; margin: 8px 0 4px;">
+              近日追加予定
+            </h3>
+            <p class="text-muted" style="font-size:0.875rem;">プロジェクトを追加していきます</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="work-web" style="margin-top: var(--space-2xl);">
+        <h2 id="work-web" class="work-category">Web Production</h2>
+        <div class="work-grid">
+          <article class="card" id="work-placeholder-web">
+            <p class="tag">HTML / CSS / JS</p>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight:500; margin: 8px 0 4px;">
+              近日追加予定
+            </h3>
+            <p class="text-muted" style="font-size:0.875rem;">制作実績を追加していきます</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.page-header { margin-bottom: var(--space-2xl); }
+.page-header h1 { margin: var(--space-md) 0 var(--space-lg); }
+.page-header__sub { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.75; }
+
+.work-category {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+</style>

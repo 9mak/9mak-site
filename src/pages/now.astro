@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Update this manually whenever things change
+const lastUpdated = '2025年5月';
+---
+
+<BaseLayout
+  title="Now — 9mak"
+  description="9makが今やっていること、考えていること。"
+  page="now"
+>
+  <div class="page">
+    <div class="container container--narrow">
+      <header class="page-header">
+        <div class="section-rule"></div>
+        <h1>Now</h1>
+        <p class="now-updated text-muted">Last updated: {lastUpdated}</p>
+      </header>
+
+      <div class="prose now-content">
+        <h2>仕事</h2>
+        <p>
+          ServiceNow と AWS を中心に、クラウドインフラと業務自動化を担当している。
+          CAD試験の勉強中。
+        </p>
+
+        <h2>作っているもの</h2>
+        <p>
+          このサイト（9mak.org）を一から作り直している。
+          AstroとCloudflare Workersを使ったB案アーキテクチャで進行中。
+        </p>
+
+        <h2>読んでいるもの</h2>
+        <p>近日更新予定。</p>
+
+        <h2>聴いているもの</h2>
+        <p>近日更新予定。</p>
+
+        <h2>気になっていること</h2>
+        <p>近日更新予定。</p>
+      </div>
+
+      <p class="now-footer text-muted">
+        このページは <a href="https://nownownow.com/about" target="_blank" rel="noopener">/now page</a> のコンセプトに基づいています。
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.container--narrow { max-width: 600px; }
+
+.page-header { margin-bottom: var(--space-xl); }
+.page-header h1 { margin: var(--space-md) 0 var(--space-sm); }
+
+.now-updated {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+}
+
+.now-content {
+  margin-bottom: var(--space-2xl);
+}
+
+.now-footer {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+.now-footer a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+</style>
