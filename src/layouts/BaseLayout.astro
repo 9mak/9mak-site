@@ -3,17 +3,10 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
-  description?: string;
   page?: string;
 }
 
-const {
-  title,
-  description = 'Cloud engineer, photographer, snowboarder. Personal site by 9mak.',
-  page = 'home',
-} = Astro.props;
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title = '9MAK', page = 'home' } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,79 +14,156 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="author" content="9mak" />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
-
-    <!-- Canonical -->
-    <link rel="canonical" href={canonicalURL} />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
     <title>{title}</title>
   </head>
-
   <body>
-    <!-- Navigation -->
-    <header>
-      <nav class="site-nav" aria-label="メインナビゲーション">
-        <div class="site-nav__inner">
-          <a href="/" class="site-nav__logo" aria-label="9mak home">9mak</a>
-          <ul class="site-nav__links" role="list">
-            <li>
-              <a
-                href="/work"
-                class="site-nav__link"
-                aria-current={Astro.url.pathname.startsWith('/work') ? 'page' : undefined}
-              >Work</a>
-            </li>
-            <li>
-              <a
-                href="/log"
-                class="site-nav__link"
-                aria-current={Astro.url.pathname.startsWith('/log') ? 'page' : undefined}
-              >Log</a>
-            </li>
-            <li>
-              <a
-                href="/play"
-                class="site-nav__link"
-                aria-current={Astro.url.pathname.startsWith('/play') ? 'page' : undefined}
-              >Play</a>
-            </li>
-            <li>
-              <a
-                href="/now"
-                class="site-nav__link"
-                aria-current={Astro.url.pathname === '/now' ? 'page' : undefined}
-              >Now</a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <!-- The Custom Ink Cursor (Acts as the center of the light) -->
+    <div class="custom-cursor" id="cursor"></div>
 
-    <!-- Main content -->
-    <main id="main-content">
-      <slot />
-    </main>
+    <!-- 3D Low-Poly Mountain Background -->
+    <canvas id="webgl-canvas"></canvas>
+    
+    <div class="content-overlay">
+      <header class="site-header">
+        <a href="/" class="site-logo interactive">9MAK.</a>
+        <nav class="site-nav">
+          <a href="/work" class="interactive" aria-current={page === 'work' ? 'page' : undefined}>Work</a>
+          <a href="/log" class="interactive" aria-current={page === 'log' ? 'page' : undefined}>Log</a>
+          <a href="/play" class="interactive" aria-current={page === 'play' ? 'page' : undefined}>Play</a>
+          <a href="/now" class="interactive" aria-current={page === 'now' ? 'page' : undefined}>Now</a>
+        </nav>
+      </header>
+      
+      <main id="main-content">
+        <slot />
+      </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="site-footer__inner">
-        <p class="site-footer__copy">© 2025 9mak — Tokyo, Japan</p>
-        <ul class="site-footer__links" role="list">
-          <li><a href="https://zenn.dev/9mak" class="site-footer__link" target="_blank" rel="noopener">Zenn</a></li>
-          <li><a href="https://x.com/9makorg" class="site-footer__link" target="_blank" rel="noopener">X</a></li>
-          <li><a href="/colophon" class="site-footer__link">Colophon</a></li>
-        </ul>
-      </div>
-    </footer>
+      <footer style="margin-top: 150px; padding: 60px 0; text-align: center; border-top: 1px solid var(--border); backdrop-filter: blur(12px); background: rgba(247, 245, 240, 0.5);">
+        <p style="color: var(--muted); font-family: var(--font-en); font-size: 0.875rem;">
+          &copy; 2026 9MAK.<br/>
+          <a href="/colophon" class="interactive" style="color: var(--accent); text-decoration: none; margin-top: 8px; display: inline-block;">COLOPHON</a>
+        </p>
+      </footer>
+    </div>
+
+    <!-- UI Interaction Scripts -->
+    <script is:inline>
+      const cursor = document.getElementById('cursor');
+      const interactives = document.querySelectorAll('.interactive, .ds-card');
+
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener('mousemove', (e) => {
+          cursor.style.transform = `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`;
+        });
+
+        interactives.forEach(el => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+      }
+    </script>
+
+    <!-- ThreeJS Low-Poly Interactive Mountain -->
+    <script type="module">
+      import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
+
+      const canvas = document.querySelector('#webgl-canvas');
+      const scene = new THREE.Scene();
+      
+      // Match scene background to the CSS warm paper color (#F7F5F0)
+      scene.background = new THREE.Color(0xF7F5F0);
+      
+      // Camera looking down at the landscape
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, -15, 20);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // -----------------------------------------------------------
+      // WOW FACTOR: Low-Poly Mountain Terrain
+      // -----------------------------------------------------------
+      const geometry = new THREE.PlaneGeometry(100, 80, 60, 60);
+      const count = geometry.attributes.position.count;
+      const positions = geometry.attributes.position.array;
+
+      // Displace vertices to create mountains
+      for(let i = 0; i < count; i++) {
+        const x = positions[i * 3];
+        const y = positions[i * 3 + 1];
+        // Combine sine waves to make rugged terrain
+        let z = Math.sin(x * 0.1) * 2.0 + Math.cos(y * 0.1) * 2.0;
+        z += Math.sin(x * 0.3 + y * 0.2) * 1.0;
+        z += Math.cos(x * 0.05 - y * 0.05) * 3.0;
+        positions[i * 3 + 2] = z;
+      }
+      
+      // Crucial for flat shading (Low-Poly look)
+      geometry.computeVertexNormals();
+
+      const material = new THREE.MeshStandardMaterial({ 
+        color: 0xF7F5F0, // Base color matches background (invisible until lit)
+        roughness: 0.9,
+        metalness: 0.1,
+        flatShading: true // Creates the beautiful geometric facets
+      });
+      
+      const plane = new THREE.Mesh(geometry, material);
+      plane.rotation.x = -Math.PI / 2;
+      scene.add(plane);
+
+      // -----------------------------------------------------------
+      // LIGHTING: The "Sun" that follows the mouse
+      // -----------------------------------------------------------
+      // Ambient light provides base visibility
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambientLight);
+
+      // The dynamic orange light (Campfire/Sunrise)
+      const mouseLight = new THREE.PointLight(0xE27D60, 2.5, 60);
+      mouseLight.position.set(0, 5, 10);
+      scene.add(mouseLight);
+
+      // Optional secondary light for depth
+      const fillLight = new THREE.DirectionalLight(0x888378, 0.3);
+      fillLight.position.set(-10, 10, -10);
+      scene.add(fillLight);
+
+      // Mouse interaction
+      let targetX = 0;
+      let targetY = 0;
+      
+      window.addEventListener('mousemove', (e) => {
+        // Map mouse to 3D world coordinates roughly
+        targetX = (e.clientX / window.innerWidth) * 60 - 30;
+        targetY = -(e.clientY / window.innerHeight) * 40 + 20;
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const time = clock.getElapsedTime();
+
+        // Smoothly move the light towards the mouse position (Lerp)
+        mouseLight.position.x += (targetX - mouseLight.position.x) * 0.05;
+        // Map Y to Z axis because plane is rotated
+        mouseLight.position.z += (targetY - mouseLight.position.z + 10) * 0.05;
+
+        // Gently slowly rotate the entire mountain range to make it feel alive
+        plane.rotation.z = Math.sin(time * 0.1) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    </script>
   </body>
 </html>

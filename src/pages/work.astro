@@ -2,71 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
-  title="Work — 9mak"
-  description="クラウドインフラ・自動化・Web制作の実績一覧"
-  page="work"
->
-  <div class="page">
-    <div class="container">
-      <header class="page-header">
-        <div class="section-rule"></div>
-        <h1>Work</h1>
-        <p class="page-header__sub">
-          AWS / ServiceNow / 自動化 / Web制作。<br />
-          仕事として関わったプロジェクトの記録。
-        </p>
-      </header>
+<BaseLayout title="Work — 9MAK" page="work">
+  <div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+    <div style="margin-bottom: 48px;">
+      <span class="tag">01 // Work</span>
+      <h1 style="font-size: 2.5rem; color: var(--fg); margin-top: 8px;">Projects & Production</h1>
+    </div>
 
-      <section aria-labelledby="work-infra">
-        <h2 id="work-infra" class="work-category">Cloud & Automation</h2>
-        <div class="work-grid">
-          <article class="card" id="work-placeholder-infra">
-            <p class="tag">AWS / ServiceNow</p>
-            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight:500; margin: 8px 0 4px;">
-              近日追加予定
-            </h3>
-            <p class="text-muted" style="font-size:0.875rem;">プロジェクトを追加していきます</p>
-          </article>
-        </div>
-      </section>
+    <div class="ds-grid">
+      <div class="ds-card">
+        <span class="tag" style="border-color: var(--muted); color: var(--fg);">Cloud & Infra</span>
+        <h2 style="font-size: 1.5rem; margin-bottom: 12px; margin-top: 8px;">AWS / ServiceNow</h2>
+        <p style="color: var(--muted);">アーキテクチャ設計から自動化まで。安心できるシステム基盤を構築します。</p>
+      </div>
 
-      <section aria-labelledby="work-web" style="margin-top: var(--space-2xl);">
-        <h2 id="work-web" class="work-category">Web Production</h2>
-        <div class="work-grid">
-          <article class="card" id="work-placeholder-web">
-            <p class="tag">HTML / CSS / JS</p>
-            <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight:500; margin: 8px 0 4px;">
-              近日追加予定
-            </h3>
-            <p class="text-muted" style="font-size:0.875rem;">制作実績を追加していきます</p>
-          </article>
-        </div>
-      </section>
+      <div class="ds-card">
+        <span class="tag" style="border-color: var(--muted); color: var(--fg);">Web Production</span>
+        <h2 style="font-size: 1.5rem; margin-bottom: 12px; margin-top: 8px;">Portfolio Sites</h2>
+        <p style="color: var(--muted);">モダンな技術（Astro/WebGL等）を使った高速で使いやすいWebサイト制作。</p>
+      </div>
     </div>
   </div>
 </BaseLayout>
-
-<style>
-.page-header { margin-bottom: var(--space-2xl); }
-.page-header h1 { margin: var(--space-md) 0 var(--space-lg); }
-.page-header__sub { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.75; }
-
-.work-category {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: var(--space-lg);
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-md);
-}
-</style>
